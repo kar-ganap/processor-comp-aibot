@@ -1,0 +1,118 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables and credentials
+.env
+*.json
+!package.json
+!package-lock.json
+# Specifically ignore Google Cloud credentials
+*-a9f5d559eb28.json
+aibot-*.json
+
+# Testing data and temporary files
+testing/
+logs/
+tmp/
+*.log
+
+# Model files (large binary files)
+*.hdf5
+*.h5
+*.pb
+*.pth
+*.ckpt
+
+# Output files
+*.xlsx
+*.xls
+!*_template.xlsx
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Package distributions
+*.tar.gz
+*.zip
+*.tgz
+
+# Cache directories
+.cache/
+.pytest_cache/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+
+# Legacy/deprecated code
+not_necessary/
+
+# Test package directory
+test_aibot_package/
+
+# Model performance outputs (optional - uncomment if you want to track these)
+# modelperformance/

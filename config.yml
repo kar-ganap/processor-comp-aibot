@@ -1,0 +1,64 @@
+# AIBot Configuration File
+# This file contains application settings and parameters that can be customized
+
+# Processors to search for and compare
+processors:
+  intel:
+    - Core i9-14900K
+    - Core i9-13900K
+    - Core i7-13700K
+    - Core i5-14600K
+  amd:
+    - Ryzen 9 7950X
+    - Ryzen 7 7800X3D
+    - Ryzen 5 7600X
+
+# Preferred sources for web reviews
+preferred_domains:
+  - anandtech
+  - tomshardware
+  - pcmag
+  - digitaltrends
+  - notebookcheck
+  - pcworld
+  - computerbase
+
+# Preferred YouTube channels
+preferred_channels:
+  - Dave2D
+  - Hardware Canucks
+  - Just Josh
+  - Matthew Moniz
+
+# GPT Models to use
+gpt_models:
+  video_description_summary: gpt-3.5-turbo-0125
+  test_conditions: gpt-4
+  benchmark_summarization: gpt-4
+
+# Timeout settings (in seconds)
+timeouts:
+  web_scrape_timeout: 900  # 15 minutes
+  video_processing_timeout: 1800  # 30 minutes
+
+# Output settings
+output:
+  default_xlsx_name: CompetitiveAnalysisSummary.xlsx
+  temp_directory: ./testing/tmp
+  logs_directory: ./logs
+
+# Processing settings
+processing:
+  max_benchmarks: 50
+  frame_sampling_interval: 30  # seconds between video frame samples
+  sleep_between_api_calls: 20  # seconds to wait between API calls
+
+# Model settings
+model:
+  barplot_model_path: ./aibot_clean/aibot_clean/barplot_prediction.hdf5
+  model_confidence_threshold: 0.5
+
+# Memory and performance settings
+performance:
+  max_concurrent_downloads: 3
+  max_memory_gb: 8
