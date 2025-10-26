@@ -2,6 +2,12 @@
 
 An automated system for gathering, processing, and analyzing competitive benchmarking data about Intel and AMD processors from web reviews and YouTube videos using AI/ML techniques.
 
+## Documentation
+
+- 📖 **[Architecture Guide](docs/ARCHITECTURE.md)** - System architecture, data flow, and pipeline details
+- 🔒 **[Security Guide](SECURITY.md)** - Credential management and security best practices
+- 📊 **[Training Data Summary](docs/TRAINING_DATA_SUMMARY.md)** - Model and dataset information
+
 ## Overview
 
 AIBot automates the process of:
@@ -16,12 +22,14 @@ AIBot automates the process of:
 ## Features
 
 - **Automated Web Scraping**: Searches and scrapes processor reviews from trusted tech websites
-- **YouTube Processing**: Downloads, transcribes, and extracts frames from YouTube review videos
-- **ML-Based Image Classification**: Uses a pre-trained neural network to identify benchmark charts
+- **YouTube Processing**: Downloads, transcribes, and extracts frames (every 5 seconds) from YouTube review videos
+- **ML-Based Image Classification**: Uses a pre-trained MobileNetV2 neural network to identify benchmark charts
 - **OCR**: Extracts text and benchmark data from images using Google Cloud Vision API
-- **AI Summarization**: Leverages GPT-4 to intelligently summarize benchmark findings
+- **AI Summarization**: Leverages GPT-4 to intelligently summarize benchmark findings and test conditions
 - **Data Collation**: Aggregates and organizes benchmark data from multiple sources
 - **Excel Reporting**: Generates comprehensive competitive analysis reports
+
+> 💡 **See [Architecture Guide](docs/ARCHITECTURE.md) for detailed system design and data flow diagrams**
 
 ## Technology Stack
 
