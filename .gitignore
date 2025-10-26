@@ -50,22 +50,30 @@ env/
 aibot-*.json
 
 # Testing data and temporary files
-testing/
+# Keep small test datasets but ignore large processing results
+testing/tmp/
+testing/*.xlsx
+testing/*.csv
 logs/
 tmp/
 *.log
 
 # Model files (large binary files)
+# Keep the trained barplot prediction model
 *.hdf5
+!aibot_clean/aibot_clean/barplot_prediction.hdf5
 *.h5
 *.pb
 *.pth
 *.ckpt
 
 # Output files
+# Keep model performance evaluation files
 *.xlsx
 *.xls
 !*_template.xlsx
+!modelperformance/*.xlsx
+!aibot_clean/aibot_clean/modelperformance/*.xlsx
 
 # macOS
 .DS_Store
