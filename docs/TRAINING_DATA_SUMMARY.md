@@ -4,7 +4,7 @@ This document describes the training data, model files, and test datasets preser
 
 ## Trained Model ✅
 
-**File**: `aibot_clean/aibot_clean/barplot_prediction.hdf5`
+**File**: `data/models/barplot_prediction.hdf5`
 - **Size**: 14MB
 - **Type**: Pre-trained neural network (ResNet/MobileNet architecture)
 - **Purpose**: Identifies benchmark barplot charts in images
@@ -14,14 +14,14 @@ This document describes the training data, model files, and test datasets preser
 ## Test Datasets ✅
 
 ### Test Images
-**Location**: `testing/test_images/`
+**Location**: `data/test_data/images/`
 - **Size**: 796KB
 - **Files**: 17 benchmark image samples (133981.JPEG - 133997.JPEG)
 - **Purpose**: Validation dataset for barplot detection
 - **Status**: ✅ Committed to git
 
 ### Test Video Frames
-**Location**: `testing/test_video_frames2/`
+**Location**: `data/test_data/video_frames/`
 - **Size**: 8.5MB
 - **Files**: 159 video frame samples
 - **Purpose**: Testing video frame barplot detection
@@ -29,7 +29,7 @@ This document describes the training data, model files, and test datasets preser
 - **Status**: ✅ Committed to git
 
 ### Test Audio Transcripts
-**Location**: `testing/test_audio/`
+**Location**: `data/test_data/audio/`
 - **Size**: 24KB
 - **Files**: 1 sample transcript (GM-G4UDIwqU.txt)
 - **Purpose**: Audio transcription testing
@@ -37,12 +37,13 @@ This document describes the training data, model files, and test datasets preser
 
 ## Model Performance Files ✅
 
+**Location**: `data/model_performance/`
+
 **Files**:
-- `modelperformance/Eval_on_video_frames.xlsx`
-- `aibot_clean/aibot_clean/modelperformance/Eval_on_video_frames.xlsx`
-- `modelperformance/Training loss by batch #.png`
-- `modelperformance/Fine-tuning accuracy by batch #.png`
-- `modelperformance/Validation loss by epoch #.png`
+- `Eval_on_video_frames.xlsx` - Model evaluation metrics
+- `Training loss by batch #.png` - Training loss visualization
+- `Fine-tuning accuracy by batch #.png` - Fine-tuning accuracy chart
+- `Validation loss by epoch #.png` - Validation loss visualization
 
 **Status**: ✅ Committed to git
 
@@ -132,16 +133,16 @@ To verify all critical files are present:
 
 ```bash
 # Check model file
-ls -lh aibot_clean/aibot_clean/barplot_prediction.hdf5
+ls -lh data/models/barplot_prediction.hdf5
 
 # Check test datasets
-du -sh testing/test_images testing/test_video_frames2 testing/test_audio
+du -sh data/test_data/images data/test_data/video_frames data/test_data/audio
 
 # Check model performance files
-ls -lh modelperformance/*.xlsx modelperformance/*.png
+ls -lh data/model_performance/*.xlsx data/model_performance/*.png
 
 # Verify git tracking
-git ls-files | grep -E "(hdf5|test_images|test_video|test_audio|modelperformance)"
+git ls-files | grep -E "(hdf5|test_data|model_performance)"
 ```
 
 ## Summary

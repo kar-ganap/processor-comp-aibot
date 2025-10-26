@@ -2,11 +2,15 @@ import os
 from .barplot_prediction_after_training import predict_barplots
 
 def classify_web_images_for_barpots():
+    # Get project root directory (two levels up from src/aibot/)
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    model_weights = 'barplot_prediction.hdf5'
-    model_path = os.path.join(script_dir, model_weights)
-    images_subfolder = 'testing/tmp/web_results/'
-    images_folder = os.path.join(script_dir, images_subfolder)
+    project_root = os.path.dirname(os.path.dirname(script_dir))
+
+    # Model is now in data/models/
+    model_path = os.path.join(project_root, 'data', 'models', 'barplot_prediction.hdf5')
+
+    # Results are in testing/tmp/web_results/
+    images_folder = os.path.join(project_root, 'testing', 'tmp', 'web_results')
 
     entries = os.listdir(images_folder)
     #print(f"entries are:{entries}")

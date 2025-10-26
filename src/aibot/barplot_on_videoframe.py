@@ -2,11 +2,15 @@ import os
 from .barplot_prediction_after_training import predict_barplots
 
 def classify_barplots_on_youtube_frames():
+    # Get project root directory (two levels up from src/aibot/)
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    model_weights = 'barplot_prediction.hdf5'
-    model_path = os.path.join(script_dir, model_weights)
-    video_reviews_subfolder = 'testing/tmp/video_results/'
-    video_reviews_folder = os.path.join(script_dir, video_reviews_subfolder)
+    project_root = os.path.dirname(os.path.dirname(script_dir))
+
+    # Model is now in data/models/
+    model_path = os.path.join(project_root, 'data', 'models', 'barplot_prediction.hdf5')
+
+    # Results are in testing/tmp/video_results/
+    video_reviews_folder = os.path.join(project_root, 'testing', 'tmp', 'video_results')
 
     entries = os.listdir(video_reviews_folder)
     #print(f"entries are:{entries}")

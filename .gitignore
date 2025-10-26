@@ -59,9 +59,9 @@ tmp/
 *.log
 
 # Model files (large binary files)
-# Keep the trained barplot prediction model
+# Keep the trained barplot prediction model in data/models/
 *.hdf5
-!aibot_clean/aibot_clean/barplot_prediction.hdf5
+!data/models/*.hdf5
 *.h5
 *.pb
 *.pth
@@ -72,8 +72,7 @@ tmp/
 *.xlsx
 *.xls
 !*_template.xlsx
-!modelperformance/*.xlsx
-!aibot_clean/aibot_clean/modelperformance/*.xlsx
+!data/model_performance/*.xlsx
 
 # macOS
 .DS_Store

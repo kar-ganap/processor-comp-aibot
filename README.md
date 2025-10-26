@@ -37,25 +37,36 @@ AIBot automates the process of:
 
 ```
 aibot/
-├── aibot_clean/                    # Main package directory
-│   ├── aibot_clean/                # Core module
-│   │   ├── aibot_main.py           # Main entry point
-│   │   ├── web_search.py           # Web search functionality
-│   │   ├── video_search.py         # YouTube search
-│   │   ├── scrape_web.py           # Web scraping
-│   │   ├── process_videos.py       # Video processing
-│   │   ├── convert_image_to_text.py    # OCR functionality
-│   │   ├── convert_speech_to_text.py   # Audio transcription
-│   │   ├── gpt_wrapper_web.py      # GPT integration for web
-│   │   ├── gpt_wrapper_video.py    # GPT integration for videos
-│   │   └── barplot_prediction.hdf5 # Pre-trained ML model
-│   ├── setup.py                    # Package setup
-│   └── pip_requirements.txt        # Python dependencies
-├── tests/                          # Test files
-├── config.yml                      # Application configuration
-├── .env.example                    # Environment variables template
-├── .gitignore                      # Git ignore rules
-└── README.md                       # This file
+├── src/
+│   └── aibot/                      # Main package
+│       ├── aibot_main.py           # Main entry point
+│       ├── web_search.py           # Web search functionality
+│       ├── video_search.py         # YouTube search
+│       ├── scrape_web.py           # Web scraping
+│       ├── process_videos.py       # Video processing
+│       ├── convert_image_to_text.py    # OCR functionality
+│       ├── convert_speech_to_text.py   # Audio transcription
+│       ├── gpt_wrapper_web.py      # GPT integration for web
+│       ├── gpt_wrapper_video.py    # GPT integration for videos
+│       └── [30+ other modules]
+├── data/
+│   ├── models/
+│   │   └── barplot_prediction.hdf5    # Pre-trained ML model
+│   ├── test_data/
+│   │   ├── images/                    # Test benchmark images
+│   │   ├── video_frames/              # Test video frames
+│   │   └── audio/                     # Test audio transcripts
+│   └── model_performance/             # Training metrics & charts
+├── tests/                             # Test files
+├── scripts/                           # Utility scripts
+├── docs/                              # Documentation
+├── config.yml                         # Application configuration
+├── requirements.txt                   # Python dependencies
+├── environment.yml                    # Conda environment
+├── setup.py                           # Package setup
+├── .env.example                       # Environment variables template
+├── .gitignore                         # Git ignore rules
+└── README.md                          # This file
 ```
 
 ## Installation
@@ -80,7 +91,7 @@ aibot/
 
    Using Conda (recommended):
    ```bash
-   conda env create -f aibot_clean/environment.yml
+   conda env create -f environment.yml
    conda activate aibot
    ```
 
@@ -88,7 +99,7 @@ aibot/
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
-   pip install -r aibot_clean/pip_requirements.txt
+   pip install -r requirements.txt
    ```
 
 3. **Configure credentials** (IMPORTANT - See Security section below)
@@ -116,7 +127,6 @@ aibot/
 
 5. **Install the package**
    ```bash
-   cd aibot_clean
    pip install -e .
    ```
 
@@ -244,7 +254,8 @@ python tests/test_search_web.py
 
 **1. Import errors**
 - Ensure you've activated the virtual environment
-- Reinstall dependencies: `pip install -r aibot_clean/pip_requirements.txt`
+- Reinstall dependencies: `pip install -r requirements.txt`
+- Install package in development mode: `pip install -e .`
 
 **2. API authentication errors**
 - Verify your `.env` file exists and contains valid credentials
@@ -262,7 +273,7 @@ python tests/test_search_web.py
 - Close other memory-intensive applications
 
 **5. Model prediction errors**
-- Verify `barplot_prediction.hdf5` exists in `aibot_clean/aibot_clean/`
+- Verify `barplot_prediction.hdf5` exists in `data/models/`
 - Check TensorFlow installation: `python -c "import tensorflow; print(tensorflow.__version__)"`
 
 ## Performance Considerations
@@ -276,13 +287,14 @@ python tests/test_search_web.py
 
 ### Code Organization
 
-- **Entry Point**: `aibot_clean/aibot_clean/aibot_main.py`
-- **Search Modules**: `web_search.py`, `video_search.py`
-- **Scraping**: `scrape_web.py`, `get_relevant_webpages.py`
-- **Media Processing**: `extract_frames_from_video.py`, `convert_speech_to_text.py`
-- **ML/AI**: `convert_image_to_text.py`, `barplot_prediction_after_training.py`
-- **GPT Integration**: `gpt_wrapper_web.py`, `gpt_wrapper_video.py`
-- **Output**: `final_spreadsheet_write.py`
+- **Entry Point**: `src/aibot/aibot_main.py`
+- **Search Modules**: `src/aibot/web_search.py`, `src/aibot/video_search.py`
+- **Scraping**: `src/aibot/scrape_web.py`, `src/aibot/get_relevant_webpages.py`
+- **Media Processing**: `src/aibot/extract_frames_from_video.py`, `src/aibot/convert_speech_to_text.py`
+- **ML/AI**: `src/aibot/convert_image_to_text.py`, `src/aibot/barplot_prediction_after_training.py`
+- **GPT Integration**: `src/aibot/gpt_wrapper_web.py`, `src/aibot/gpt_wrapper_video.py`
+- **Output**: `src/aibot/final_spreadsheet_write.py`
+- **Trained Model**: `data/models/barplot_prediction.hdf5`
 
 ### Adding New Processors
 
